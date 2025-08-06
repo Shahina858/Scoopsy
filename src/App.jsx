@@ -13,7 +13,7 @@ import About from './Pages/About';
 import Shopnow from './Pages/Shopnow';
 import YourCart from './Pages/yourCart';
 import UserLogin from './Pages/UserLogin';
-import Termcon from './Pages/Termcon';
+
 // import Header from './ReusableComponents/Header';
 
 
@@ -51,9 +51,8 @@ function App() {
        <Route path='YourCart' element={<YourCart/>}/>
       <Route path='About' element={<About/>}/>
       <Route path='UserLogin' element={<UserLogin/>}/>
-      <Route path='Termcon' element={<Termcon/>}/>
-      {/* <Route path='Contact' element={<Contact/>}/>
-      <Route path='Loginto' element={<Loginto/>}/>  */}
+      
+  
     </Routes>
     </BrowserRouter>
 
