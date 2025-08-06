@@ -1,0 +1,140 @@
+.number1 {
+  position: relative;
+  width: 100%;
+  /* min-height: 600px; */
+  max-height:700px ;
+  background-image: url("assets/Images/Screenshot 2025-08-05 174253.png");
+  background-size: cover;
+  background-repeat: repeat;
+  background-position: center;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  box-sizing: border-box;
+  z-index: 0; /* add this */
+  /* margin-bottom: 50px; */
+}
+
+.number1::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(249, 148, 187, 0.4); /* Slightly lighter black overlay */
+  z-index: 1; /* now ABOVE background, BELOW content */
+}
+
+.overlay-content {
+  position: relative;
+  z-index: 2; /* ensures content is above the overlay */
+}
+
+.overlay-content h1 {
+  font-size: 3vw;
+  color: #1c1c1c;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 20px;
+  margin-left: 200px;
+}
+
+.shop-btn {
+  padding: 12px 28px;
+  font-size: 16px;
+  background-color: #fbd9dc;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  color: #333;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s;
+  margin-left: 400px;
+  text-align: center;
+  border: 1px solid purple;
+}
+
+.shop-btn:hover {
+  background-color: #f8c0c7;
+}
+
+.ice-wrapper {
+  flex: 1 1 400px;
+  max-width: 1200px;
+  display: flex;
+  /* align-items: center; */
+  /* justify-content: center; */
+  margin-top: -20px;
+  /* margin-bottom: -30px; */
+
+}
+
+.ice-img {
+  width: 100%;
+  margin-top: 118px;
+  height: auto;
+  max-height: 800px;
+  object-fit: contain;
+  /* margin-bottom: -30px; */
+}
+
+/* --------------------
+   Media Queries
+-------------------- */
+
+/* Tablets (768px to 1024px) */
+@media (max-width: 1024px) {
+  .overlay-content h1 {
+    font-size: 5vw;
+  }
+
+  .shop-btn {
+    font-size: 14px;
+    padding: 10px 24px;
+  }
+
+  .ice-wrapper {
+    margin-top: 40px;
+    max-width: 100%;
+  }
+
+  .ice-img {
+    max-height: 450px;
+  }
+}
+
+/* Mobiles (below 768px) */
+@media (max-width: 768px) {
+  .number1 {
+    flex-direction: column;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .overlay-content {
+    text-align: center;
+    padding: 20px;
+    max-width: 100%;
+  }
+
+  .overlay-content h1 {
+    font-size: 7vw;
+  }
+
+  .shop-btn {
+    margin-top: 20px;
+  }
+
+  .ice-wrapper {
+    margin-top: 30px;
+    max-width: 100%;
+  }
+
+  .ice-img {
+    max-height: 300px;
+  }
+}
