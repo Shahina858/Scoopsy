@@ -1,22 +1,21 @@
 import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import './ShopHere.css';
-import { useLocation } from 'react-router-dom';
-
 
 const ShopHere = () => {
   const [flavorFilter, setFlavorFilter] = useState('all');
   const [priceFilter, setPriceFilter] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [wishlist, setWishlist] = useState(() => {
+    // Load wishlist from sessionStorage when component mounts
+    const saved = sessionStorage.getItem("wishlist");
+    return saved ? JSON.parse(saved) : [];
+  });
 
-  const location = useLocation();
-
-  // Get search query from URL
+  // ✅ Save wishlist to sessionStorage when it changes
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const searchQuery = params.get('search');
-    if (searchQuery) {
-      setFlavorFilter(searchQuery.toLowerCase());
-    }
-  }, [location.search]);
+    sessionStorage.setItem("wishlist", JSON.stringify(wishlist));
+  }, [wishlist]);
 
   // Ice cream data
   const iceCreamData = [
@@ -50,29 +49,81 @@ const ShopHere = () => {
     { id: 28, flavor: 'Spanish deight', company: 'CoolCreams', price: 120, image: 'assets/Images/spanish delight.jpg' },
   ];
 
-  // Filtering logic
-  const filteredIceCreams = iceCreamData.filter((item) => {
-    const matchFlavor =
-      flavorFilter === 'all' ||
-      item.flavor.toLowerCase().includes(flavorFilter);
+  // ✅ Filtering with search + filters
+  const filteredIceCreams = iceCreamData.filter(item => {
+    const matchSearch =
+      searchTerm === '' ||
+      item.flavor.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      item.company.toLowerCase().includes(searchTerm.toLowerCase());
+
+    const matchFlavor = flavorFilter === 'all' || item.flavor.toLowerCase().includes(flavorFilter);
     const matchPrice =
       priceFilter === 'all' ||
       (priceFilter === 'low' && item.price < 50) ||
       (priceFilter === 'mid' && item.price >= 50 && item.price <= 100) ||
       (priceFilter === 'high' && item.price > 100);
-    return matchFlavor && matchPrice;
+
+    return matchSearch && matchFlavor && matchPrice;
   });
 
-  const addToCart = (item) => {
-    alert(`${item.flavor} added to cart!`);
-    console.log('Cart item:', item);
+  // ✅ Add to Cart
+  const addToCart = async (item) => {
+    try {
+      const cartItem = {
+        name: item.flavor,
+        description: item.company,
+        price: item.price,
+        quantity: 1,
+        image: item.image
+      };
+      await axios.post('http://localhost:3001/cart', cartItem);
+      alert(`${item.flavor} added to cart!`);
+    } catch (error) {
+      console.error('Failed to add to cart:', error);
+      alert('Failed to add to cart');
+    }
+  };
+
+  // ✅ Toggle Wishlist
+  const toggleWishlist = async (item) => {
+    const exists = wishlist.some(w => w.id === item.id);
+
+    if (exists) {
+      // Remove from wishlist
+      const updated = wishlist.filter(w => w.id !== item.id);
+      setWishlist(updated);
+      alert(`${item.flavor} removed from wishlist 🤍`);
+    } else {
+      // Add to wishlist (both local + API)
+      setWishlist([...wishlist, item]);
+      try {
+        await fetch("http://localhost:3001/wishlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(item),
+        });
+      } catch (err) {
+        console.error("Error adding to wishlist:", err);
+      }
+      alert(`${item.flavor} added to wishlist ❤️`);
+    }
   };
 
   return (
     <div className="shop-container">
       <h1>🍦 Ice Cream Shop</h1>
 
+      {/* Filters */}
       <div className="filters">
+        <div className="search-bar">🔎
+          <input
+            type="text"
+            placeholder="Search by flavor or company..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+
         <select onChange={(e) => setFlavorFilter(e.target.value.toLowerCase())}>
           <option value="all">All Flavours</option>
           {iceCreamData.map((ice) => (
@@ -90,22 +141,23 @@ const ShopHere = () => {
         </select>
       </div>
 
+      {/* Cards */}
       <div className="card-grid">
-        {filteredIceCreams.length > 0 ? (
-          filteredIceCreams.map((item) => (
-            <div key={item.id} className="icecream-card">
-              <img src={item.image} alt={item.flavor} />
-              <h3>{item.flavor}</h3>
-              <p className="company">{item.company}</p>
-              <p className="price">₹{item.price}</p>
-              <button className="cart-btn" onClick={() => addToCart(item)}>
-                Add to Cart
+        {filteredIceCreams.map((item) => (
+          <div key={item.id} className="icecream-card">
+            <img src={item.image} alt={item.flavor} />
+            <h3>{item.flavor}</h3>
+            <p className="company">{item.company}</p>
+            <p className="price">₹{item.price}</p>
+            <div className="btn-group">
+              <button className="cart-btn" onClick={() => addToCart(item)}>Add to Cart</button>
+              <button className="wishlists-btn" onClick={() => toggleWishlist(item)}>
+                {wishlist.some(w => w.id === item.id) ? "❤️" : "🤍"}
               </button>
             </div>
-          ))
-        ) : (
-          <p style={{ textAlign: 'center', width: '100%' }}>No results found.</p>
-        )}
+          </div>
+        ))}
+        {filteredIceCreams.length === 0 && <p className="no-results">No ice creams found 😢</p>}
       </div>
     </div>
   );

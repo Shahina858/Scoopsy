@@ -13,6 +13,7 @@ import About from './Pages/About';
 import Shopnow from './Pages/Shopnow';
 import YourCart from './Pages/yourCart';
 import UserLogin from './Pages/UserLogin';
+import Wishlists from './Pages/Wishlists';
 
 // import Header from './ReusableComponents/Header';
 
@@ -50,6 +51,7 @@ function App() {
       <Route path='Shopnow' element={<Shopnow/>}/>
        <Route path='YourCart' element={<YourCart/>}/>
       <Route path='About' element={<About/>}/>
+      <Route path='Wishlists' element={<Wishlists/>}/>
       <Route path='UserLogin' element={<UserLogin/>}/>
       
   

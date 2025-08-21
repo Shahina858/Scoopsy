@@ -6,17 +6,18 @@ function Second() {
   return (
     <section className="number1">
 
-      <div className="overlay-content">
-        <h1>
-            Scoop up happiness, <br />
-          <strong>one flavour at a time.</strong>
-        </h1>
-        
-        <Link to="/shopnow">
-          <button className="shop-btn">
-            Shop Now
-          </button>
-        </Link>
+    <div className="overlay-content">
+  <h1>
+    <span className="line1">Scoop up happiness,</span>
+    <br />
+    <span className="line2">one flavour at a time.</span>
+  </h1>
+  
+  <Link to="/shopnow">
+    <button className="shop-btn">
+      Shop Now
+    </button>
+  </Link>
 
         <div className="ice-wrapper">
           <img

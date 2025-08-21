@@ -1,5 +1,6 @@
 import React from 'react';
 import './Trend.css';
+import { Link } from 'react-router-dom';
 
 const icecreams = [
     {
@@ -44,9 +45,11 @@ function Trend() {
   <div className="card-content">
     <h3 style={{ color: item.titleColor }}>{item.name}</h3>
     <p>{item.description}</p>
+    <Link to="/Shopnow">
     <button style={{ borderColor: item.btnColor, color: item.btnColor }}>
       Try Now
     </button>
+    </Link>
             </div>
           </div>
         ))}

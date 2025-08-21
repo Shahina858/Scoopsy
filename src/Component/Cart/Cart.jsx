@@ -1,47 +1,55 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import './Cart.css';
-import { FaTrashAlt, FaPlus, FaMinus, FaShoppingCart } from 'react-icons/fa';
+import { FaTrashAlt, FaPlus, FaMinus } from 'react-icons/fa';
 
 function Cart() {
-  const [cartItems, setCartItems] = useState([
-    {
-      id: 1,
-      name: "Strawberry Bliss",
-      price: 120,
-      quantity: 2,
-      image: 'assets/Images/download (6).jpg'
-    },
-    {
-      id: 2,
-      name: "Chocolate Dream",
-      price: 150,
-      quantity: 1,
-      image: 'assets/Images/download (7).jpg'
+  const [cartItems, setCartItems] = useState([]);
+
+  // ✅ Fetch cart items from JSON Server
+  useEffect(() => {
+    const fetchCart = async () => {
+      try {
+        const res = await axios.get('http://localhost:3001/cart');
+        setCartItems(res.data);
+      } catch (error) {
+        console.error('Failed to fetch cart:', error);
+      }
+    };
+    fetchCart();
+  }, []);
+
+  // Remove item
+  const handleRemove = async (id) => {
+    try {
+      await axios.delete(`http://localhost:3001/cart/${id}`);
+      setCartItems(prev => prev.filter(item => item.id !== id));
+    } catch (error) {
+      console.error('Failed to remove item:', error);
     }
-  ]);
-
-  const handleRemove = (id) => {
-    setCartItems(prev => prev.filter(item => item.id !== id));
   };
 
-  const handleQuantityChange = (id, amount) => {
-    setCartItems(prev =>
-      prev.map(item =>
-        item.id === id
-          ? { ...item, quantity: Math.max(1, item.quantity + amount) }
-          : item
-      )
-    );
+  // Update quantity
+  const handleQuantityChange = async (id, amount) => {
+    const item = cartItems.find(i => i.id === id);
+    if (!item) return;
+    const newQty = Math.max(1, item.quantity + amount);
+    try {
+      // Patch only quantity instead of replacing entire object
+      await axios.patch(`http://localhost:3001/cart/${id}`, { quantity: newQty });
+      setCartItems(prev =>
+        prev.map(i => (i.id === id ? { ...i, quantity: newQty } : i))
+      );
+    } catch (error) {
+      console.error('Failed to update quantity:', error);
+    }
   };
 
-  const totalAmount = cartItems.reduce(
-    (acc, item) => acc + item.price * item.quantity,
-    0
-  );
+  const totalAmount = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
   return (
     <div className="cart-page">
-      <h2>Your Cart</h2>
+      <h2>Your Cart 🛒</h2>
       {cartItems.length === 0 ? (
         <p className="empty-cart">Your cart is empty 🍦</p>
       ) : (
@@ -59,7 +67,9 @@ function Cart() {
                     <button onClick={() => handleQuantityChange(item.id, 1)}>+</button>
                   </div>
                   <p>Subtotal: ₹{item.price * item.quantity}</p>
-                  <button className="remove" onClick={() => handleRemove(item.id)}>Remove</button>
+                  <button className="remove" onClick={() => handleRemove(item.id)}>
+                    <FaTrashAlt /> Remove
+                  </button>
                 </div>
               </div>
             ))}
