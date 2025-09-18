@@ -243,6 +243,14 @@
       "price": 70,
       "quantity": 1,
       "image": "assets/Images/download (7) mangoo.jpg"
+    },
+    {
+      "id": "5624",
+      "name": "Chocolate",
+      "description": "FrostBite",
+      "price": 110,
+      "quantity": 1,
+      "image": "assets/Images/download (7).jpg"
     }
   ],
   "wishlist": [
@@ -254,42 +262,42 @@
       "image": "/assets/Images/download (7) mangoo.jpg"
     },
     {
-      "id": 2,
+      "id": "2",
       "flavor": "Chocolate",
       "company": "FrostBite",
       "price": 110,
       "image": "assets/Images/download (7).jpg"
     },
     {
-      "id": 7,
+      "id": "7",
       "flavor": "Blue Berry",
       "company": "Berry Blast",
       "price": 70,
       "image": "assets/Images/blue berry.jpg"
     },
     {
-      "id": 16,
+      "id": "16",
       "flavor": "Jack Fruit",
       "company": "FruitBlast",
       "price": 50,
       "image": "assets/Images/jack fruit.jpg"
     },
     {
-      "id": 3,
+      "id": "3",
       "flavor": "Strawberry",
       "company": "BerryDelight",
       "price": 45,
       "image": "assets/Images/download (6).jpg"
     },
     {
-      "id": 1,
+      "id": "1",
       "flavor": "Vanilla",
       "company": "CoolCreams",
       "price": 60,
       "image": "assets/Images/images (4) vanila.jpg"
     },
     {
-      "id": 19,
+      "id": "19",
       "flavor": "Red Welvet",
       "company": "CoolCreams",
       "price": 130,
